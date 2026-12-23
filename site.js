@@ -302,5 +302,5 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
-  await AssistantMount.start();
+  AssistantMount.start();
 }

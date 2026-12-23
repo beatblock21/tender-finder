@@ -10,14 +10,15 @@ main{max-width:56rem;margin:auto;padding:2rem 1rem}
 h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 .5rem;font-weight:800}
 p{margin:.25rem 0;color:var(--mute)}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
-input,select,button{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:.6rem .75rem}
-input{flex:1 1 16rem}
+.filters input,.filters select,#more,.ref{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:.6rem .75rem}
+.filters input{flex:1 1 16rem}
 h2{font-size:1rem;color:var(--green);border-bottom:3px solid var(--green);padding-bottom:.25rem;margin:2rem 0 0}
 ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line);padding:1rem 0}
 h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
 .warn{color:var(--warn);font-weight:600}.ref{font-size:.85rem;padding:.25rem .6rem;margin-top:.5rem;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
-</style><link rel="stylesheet" href="assistant.css"><script type="module" src="site.js"></script></head><body><main>
+#agent-app{--bg:#fff;--ink:#10251f;--mute:#4f625c;--line:#c9d5d0;--field:#fff;--green:#0b6b4a;color-scheme:light;background:#fff;color:#10251f;border-radius:8px;padding:.75rem}
+</style><link rel="modulepreload" href="runtime/index.js"><link rel="modulepreload" href="core.js"><link rel="modulepreload" href="runtime/engine.js"><link rel="modulepreload" href="runtime/trace.js"><link rel="modulepreload" href="runtime/ui.js"><link rel="modulepreload" href="runtime/kernel.js"><link rel="modulepreload" href="runtime/hocon.js"><link rel="modulepreload" href="runtime/actions.js"><link rel="modulepreload" href="runtime/byok.js"><link rel="modulepreload" href="runtime/openrouter-connect.js"><link rel="modulepreload" href="runtime/otari-connect.js"><link rel="modulepreload" href="runtime/llm.js"><link rel="modulepreload" href="runtime/sandbox.js"><link rel="modulepreload" href="runtime/remote.js"><link rel="modulepreload" href="runtime/runner.js"><link rel="modulepreload" href="runtime/mcp.js"><link rel="modulepreload" href="runtime/model.js"><link rel="modulepreload" href="runtime/cruse.js"><link rel="modulepreload" href="runtime/execution-stream.js"><link rel="modulepreload" href="runtime/turn-control.js"><link rel="modulepreload" href="runtime/action-transport.js"><link rel="modulepreload" href="runtime/web-crypto.js"><link rel="modulepreload" href="runtime/cruse-render.js"><link rel="modulepreload" href="runtime/turn-status.js"><link rel="modulepreload" href="runtime/in-use-line.js"><link rel="modulepreload" href="runtime/enter-key.js"><link rel="modulepreload" href="runtime/trusted-types.js"><link rel="modulepreload" href="runtime/generated/graph.gen.mjs"><link rel="modulepreload" href="runtime/generated/validation.gen.mjs"><link rel="modulepreload" href="runtime/provider-error.js"><link rel="modulepreload" href="runtime/provider-http-error.js"><link rel="modulepreload" href="runtime/form-actions.js"><link rel="modulepreload" href="runtime/discovered-actions.js"><link rel="modulepreload" href="site-actions.js"><link rel="stylesheet" href="assistant.css"><script type="module" src="site.js"></script></head><body><main>
 <h1>Open government tenders in Kenya</h1>
 <p>Search by what you supply or who is buying. Always confirm details on tenders.go.ke before bidding.</p>
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
