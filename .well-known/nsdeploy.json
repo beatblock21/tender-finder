@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tenders",
+      "front_man": "tender_guide",
+      "aliases": [
+        "tenders",
+        "tender_guide"
+      ],
+      "url": "tenders"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

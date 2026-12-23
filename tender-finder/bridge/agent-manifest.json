@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "tenders"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

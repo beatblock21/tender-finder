@@ -1,0 +1,77 @@
+{
+  "brand": "Kenya Tender Finder Assistant",
+  "networks": [
+    {
+      "name": "tenders",
+      "front_man": "tender_guide",
+      "hocon": "./tenders.network.json",
+      "description": "Find open Kenya government tenders and check closing dates.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which software tenders are open?",
+        "What closes in the next 7 days?",
+        "Find water tenders closing within 14 days",
+        "Submit a bid for me"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tenders",
+    "front_man": "tender_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b6b4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tenders",
+        "front_man": "tender_guide",
+        "aliases": [
+          "tenders",
+          "tender_guide"
+        ],
+        "url": "tenders"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_tenders",
+      "get_tender",
+      "closing_soon"
+    ]
+  }
+}

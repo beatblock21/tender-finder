@@ -1,5 +1,11 @@
 """python build_data.py [path/to/tenders_live.csv]  -> tenders.json"""
-import csv, json, sys, datetime as dt
+import csv, json, re, sys, datetime as dt
+ACR = {"ict","erp","wan","lan","ip","it","ups","cctv","kra","kpa","cbk","iebc","rfp","eoi","gps","hr","ng","cdf"}
+PROPER = {"kenya","nairobi","mombasa","kisumu","nakuru"}
+def pretty(s):
+    if sum(c.isupper() for c in s) <= 0.6 * max(1, sum(c.isalpha() for c in s)): return s
+    s = re.sub(r"[A-Za-z0-9']+", lambda m: m[0].upper() if m[0].lower() in ACR else m[0].capitalize() if m[0].lower() in PROPER else m[0].lower(), s)
+    return s[:1].upper() + s[1:]
 src = sys.argv[1] if len(sys.argv) > 1 else "out/tenders_live.csv"
 EAT = dt.timezone(dt.timedelta(hours=3))
 now = dt.datetime.now(EAT)
@@ -16,7 +22,7 @@ for r in csv.DictReader(open(src, encoding="utf-8-sig")):
     key = (r["buyer"], title.upper(), r["deadline"])
     if d < now or key in seen: continue
     seen.add(key)
-    out.append({"id": r["ocid"], "title": title, "buyer": " ".join(r["buyer"].split()), "sector": r["sector"],
+    out.append({"id": r["ocid"], "title": pretty(title), "buyer": " ".join(r["buyer"].split()), "sector": r["sector"],
                 "ref": r["tender_ref"], "closes": d.isoformat(), "hasTime": has_time,
                 "addendum": r["addendum_added"] in ("1", "True", "true")})
 out.sort(key=lambda x: x["closes"])

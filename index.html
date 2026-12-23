@@ -17,9 +17,23 @@ ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line);pad
 h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
 .warn{color:var(--warn);font-weight:600}.ref{font-size:.85rem;padding:.25rem .6rem;margin-top:.5rem;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="assistant.css"><script type="module" src="site.js"></script></head><body><main>
 <h1>Open government tenders in Kenya</h1>
 <p>Search by what you supply or who is buying. Always confirm details on tenders.go.ke before bidding.</p>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the tender guide</h2>
+  <p>Ask in plain words which tenders are open or closing soon.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
 <div class="filters">
 <input id="q" type="search" aria-label="Search tenders" placeholder="Try “software” or “county”">
 <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>

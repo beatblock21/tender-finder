@@ -1,18 +1,6 @@
-// The page's buttons and the future agent tools both call App.page.
-let data = { tenders: [] }, limit = 50;
+import { App, load } from "./core.js";
+let data, limit = 50;
 const $ = id => document.getElementById(id);
-const open = () => data.tenders.filter(t => new Date(t.closes) > new Date());
-export const App = { page: {
-  search({ query = "", sector = "", withinDays = 0 } = {}) {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const max = withinDays ? Date.now() + withinDays * 864e5 : Infinity;
-    return open().filter(t => (!sector || t.sector === sector) && new Date(t.closes) <= max &&
-      words.every(w => `${t.title} ${t.buyer} ${t.ref}`.toLowerCase().includes(w)));
-  },
-  getTender({ id }) { return open().find(t => t.id === id) || { ok: false, reason: "Not found or closed" }; },
-  closingSoon({ days = 7 } = {}) { return this.search({ withinDays: days }); },
-  sectors() { return [...new Set(open().map(t => t.sector))].sort(); }
-}};
 const label = s => (s === "ict" ? "ICT" : s.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()));
 const fmt = (d, o) => new Intl.DateTimeFormat("en-KE", { timeZone: "Africa/Nairobi", ...o }).format(new Date(d));
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -33,7 +21,7 @@ function render() {
   }
   $("more").hidden = found.length <= limit;
 }
-fetch("tenders.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+load().then(j => {
   data = j;
   for (const s of App.page.sectors()) $("sector").append(new Option(label(s), s));
   $("updated").textContent = "Data updated " + fmt(j.updated, { dateStyle: "medium", timeStyle: "short" }) + " (Nairobi).";
