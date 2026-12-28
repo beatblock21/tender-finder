@@ -1,0 +1,28 @@
+name: Refresh tenders
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"   # about 6:17am Nairobi
+permissions:
+  contents: write
+  pages: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ppip_live.py
+      - run: python3 build_data.py out/tenders_live.csv
+      - name: Stop if the data looks broken
+        run: python3 -c "import json; assert len(json.load(open('tenders.json'))['tenders']) > 100"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "tender-bot"
+          git config user.email "actions@github.com"
+          git add tenders.json
+          git commit -m "Daily tender refresh"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds
