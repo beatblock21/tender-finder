@@ -95,3 +95,11 @@ body > dialog button { margin-right: 8px; }
 }
 
 :root{--ns-primary:#0b6b4a;--ns-accent:#0b6b4a}
+
+/* Compact chat: grows only when there are results */
+#agent-app .assistant-panels{display:block!important;height:auto!important;min-height:0!important}
+#agent-app .assistant-panels>div,#agent-app .ns-chat{height:auto!important;min-height:0!important;max-height:none!important}
+#agent-app .assistant-panels>div:has(.ns-agents){display:none!important}
+#agent-app #ns-msgs{flex:none!important;height:auto!important;min-height:0!important;max-height:60vh!important;overflow-y:auto}
+#agent-app .ns-settings-body{max-height:18rem;overflow-y:auto}
+#agent-app .ns-msgs ul{margin:.25rem 0;padding-left:1.1rem}
