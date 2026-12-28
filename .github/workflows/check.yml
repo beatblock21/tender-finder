@@ -1,0 +1,11 @@
+name: Contest check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web
+      - run: node agentic-web/conformance/check_site.mjs https://beatblock21.github.io/tender-finder/
