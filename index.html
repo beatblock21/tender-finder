@@ -24,9 +24,9 @@ h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the tender guide</h2>
   
-  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-  <div id="agent-app">
+  <div class="chips"><button type="button" data-ask="What closes in the next 7 days?">Closing this week</button><button type="button" data-ask="Which ICT and software tenders are open?">ICT and software</button><button type="button" data-ask="Find water tenders closing within 14 days">Water projects</button></div><div id="agent-app">
     <div data-ns-slot="header"></div>
     <div class="assistant-panels">
       <div data-ns-slot="chat"></div>
@@ -35,7 +35,7 @@ h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
     <div data-ns-slot="settings"></div>
   </div>
 </section>
-<div class="filters">
+<p class="fine">Chat messages and page data go to the AI provider you choose.</p><div class="filters">
 <input id="q" type="search" aria-label="Search tenders" placeholder="Try “software” or “county”">
 <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
 <select id="days" aria-label="Closing date"><option value="0">Any closing date</option><option value="7">Closing in 7 days</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option></select>

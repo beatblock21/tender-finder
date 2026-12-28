@@ -302,5 +302,16 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
-  AssistantMount.start();
+  AssistantMount.start().then(() => {
+    const settings = document.querySelector("#agent-app details.ns-settings");
+    if (settings) settings.open = false;
+  });
+  document.addEventListener("click", event => {
+    const chip = event.target.closest("[data-ask]");
+    const input = document.querySelector("#ns-input");
+    if (!chip || !input) return;
+    input.value = chip.dataset.ask;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector("#agent-app .ns-inputbar button").click();
+  });
 }

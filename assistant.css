@@ -103,3 +103,10 @@ body > dialog button { margin-right: 8px; }
 #agent-app #ns-msgs{flex:none!important;height:auto!important;min-height:0!important;max-height:60vh!important;overflow-y:auto}
 #agent-app .ns-settings-body{max-height:18rem;overflow-y:auto}
 #agent-app .ns-msgs ul{margin:.25rem 0;padding-left:1.1rem}
+
+/* Simpler layout: setup stays behind one button */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.chips button{font:inherit;cursor:pointer;background:var(--field);color:var(--ink);border:1px solid var(--green);border-radius:2rem;padding:.4rem .9rem}
+.fine{font-size:.8rem}
+#agent-app .ns-action-status,#agent-app #ns-devtoggle{display:none!important}
+#agent-app .ns-settings>summary{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;margin-top:.5rem}
